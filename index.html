@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pata Digital Mall | Trusted China-to-Kenya Sourcing &amp; Doorstep Delivery</title>
+
+  <!-- Google Fonts: Montserrat & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration with Custom Brand Palette & Fonts -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            terracotta: {
+              DEFAULT: '#CC5500',
+              dark: '#A84600',
+              light: '#FFF3EB',
+            },
+            tealbrand: {
+              DEFAULT: '#008080',
+              dark: '#006666',
+              light: '#E6F4F4',
+            },
+            goldbrand: {
+              DEFAULT: '#D4AF37',
+              light: '#FCF8E8',
+            },
+            obsidian: {
+              DEFAULT: '#1E242B',
+              soft: '#2A323C',
+            },
+            alabaster: {
+              DEFAULT: '#F4F1EA',
+              card: '#FAF8F5',
+            },
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-alabaster text-obsidian font-sans antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Utility Announcement Bar -->
+  <div class="bg-obsidian text-white text-xs py-2.5 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-medium text-goldbrand">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          patadigitalmall.com &bull; 100% Verified China Suppliers
+        </span>
+        <span class="hidden md:inline text-white/40">|</span>
+        <span class="hidden md:inline text-white/80">Personal Orders, Business Startups &amp; Bulk Wholesale</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-white/80 hidden sm:inline">Customs Cleared &amp; Delivered to Your Doorstep</span>
+        <!-- View Switcher Pill: Storefront vs Brand Identity & Merch -->
+        <div class="inline-flex rounded-lg bg-obsidian-soft p-0.5 border border-white/15">
+          <button id="btn-view-store" onclick="switchMainView('store')" class="px-3 py-1 rounded-md text-xs font-semibold bg-terracotta text-white transition">
+            Storefront
+          </button>
+          <button id="btn-view-brand" onclick="switchMainView('brand')" class="px-3 py-1 rounded-md text-xs font-semibold text-white/80 hover:text-white transition">
+            Brand Identity &amp; Merch
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-obsidian/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+
+        <!-- Brand Logo (Custom SVG P + Globe Meridians + Two-Tone Wordmark) -->
+        <a href="#" onclick="switchMainView('store')" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+          <div class="w-11 h-11 flex items-center justify-center rounded-xl bg-alabaster border border-terracotta/20 group-hover:border-terracotta transition">
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Pata Digital Mall Monogram">
+              <!-- Outer Globe Ring -->
+              <circle cx="32" cy="32" r="26" stroke="#CC5500" stroke-width="2.75" />
+              <!-- Latitude & Longitude Meridians -->
+              <ellipse cx="32" cy="32" rx="13" ry="26" stroke="#CC5500" stroke-width="2" />
+              <path d="M7 24H57" stroke="#CC5500" stroke-width="2" />
+              <path d="M7 40H57" stroke="#CC5500" stroke-width="2" />
+              <!-- Bold Architectural 'P' Interlocking -->
+              <path d="M21 12H36.5C44.5081 12 50 17.1487 50 24.5C50 31.8513 44.5081 37 36.5 37H29.5V52H21V12ZM29.5 19.5V29.5H35.8C39.6 29.5 41.8 27.5 41.8 24.5C41.8 21.5 39.6 19.5 35.8 19.5H29.5Z" fill="#CC5500" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight leading-none">
+              <span class="text-tealbrand">Pata</span>
+              <span class="text-terracotta">Digital</span>
+              <span class="text-tealbrand">Mall</span>
+            </span>
+            <span class="text-[11px] font-medium text-obsidian/60 tracking-wide mt-1">Trusted China-to-Kenya Sourcing</span>
+          </div>
+        </a>
+
+        <!-- Delivery Location Selector -->
+        <div class="hidden xl:flex items-center gap-2 bg-alabaster px-3.5 py-2 rounded-xl border border-obsidian/10">
+          <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <div class="flex flex-col">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-obsidian/50 leading-none">Deliver To</span>
+            <select id="delivery-location" onchange="updateDeliveryLocation(this.value)" class="bg-transparent text-xs font-bold text-obsidian focus:outline-none cursor-pointer pr-2 mt-0.5">
+              <option value="Nairobi Metro">Nairobi Metro</option>
+              <option value="Ruiru / Thika Road">Ruiru / Thika Road</option>
+              <option value="Mombasa">Mombasa</option>
+              <option value="Kisumu">Kisumu</option>
+              <option value="Nakuru">Nakuru</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live Search Bar -->
+        <div class="hidden md:flex flex-1 max-w-md relative">
+          <input
+            id="global-search"
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Search verified China catalogs, auto parts, wholesale..."
+            class="w-full bg-alabaster text-sm text-obsidian placeholder-obsidian/45 pl-10 pr-4 py-2.5 rounded-xl border border-obsidian/10 focus:border-tealbrand focus:bg-white focus:outline-none transition"
+          />
+          <svg class="w-4 h-4 text-obsidian/45 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+
+        <!-- Navigation Links & Action Controls -->
+        <nav class="flex items-center gap-2 sm:gap-3">
+          <button onclick="scrollToSection('catalog-section')" class="hidden lg:inline-block text-sm font-semibold text-obsidian/80 hover:text-terracotta px-2 py-1.5 transition">
+            Ready Stock
+          </button>
+          <button onclick="openSourcingModal()" class="hidden lg:inline-block text-sm font-semibold text-obsidian/80 hover:text-tealbrand px-2 py-1.5 transition">
+            Source from China
+          </button>
+          <button onclick="scrollToSection('how-it-works')" class="hidden xl:inline-block text-sm font-semibold text-obsidian/80 hover:text-obsidian px-2 py-1.5 transition">
+            How It Works
+          </button>
+
+          <!-- My Orders Badge -->
+          <button onclick="openOrdersModal()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-tealbrand/30 bg-tealbrand-light/60 hover:bg-tealbrand-light text-tealbrand text-xs sm:text-sm font-bold transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+            <span class="hidden sm:inline">My Orders</span>
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-terracotta text-white text-[11px] font-bold">2</span>
+          </button>
+
+          <!-- Cart Trigger -->
+          <button onclick="toggleCartDrawer(true)" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-bold shadow-sm transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span>Cart</span>
+            <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-terracotta text-[11px] font-extrabold">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Mobile Search & Location Row -->
+      <div class="md:hidden pb-3 flex items-center gap-2">
+        <div class="relative flex-1">
+          <input
+            type="text"
+            oninput="handleSearch(this.value)"
+            placeholder="Search China catalogs..."
+            class="w-full bg-alabaster text-xs text-obsidian pl-8 pr-3 py-2 rounded-xl border border-obsidian/10 focus:outline-none focus:border-tealbrand"
+          />
+          <svg class="w-3.5 h-3.5 text-obsidian/45 absolute left-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <select onchange="updateDeliveryLocation(this.value)" class="bg-alabaster text-xs font-bold text-obsidian px-2.5 py-2 rounded-xl border border-obsidian/10">
+          <option value="Nairobi Metro">Nairobi</option>
+          <option value="Ruiru / Thika Road">Ruiru</option>
+          <option value="Mombasa">Mombasa</option>
+          <option value="Kisumu">Kisumu</option>
+          <option value="Nakuru">Nakuru</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: MAIN E-COMMERCE STOREFRONT                                    -->
+  <!-- ===================================================================== -->
+  <main id="storefront-view">
+
+    <!-- Luxury Full-Bleed Air Freight & Global Sourcing Hero Section -->
+    <section class="relative bg-obsidian text-white overflow-hidden border-b border-obsidian/20">
+      <!-- Reliable Inline SVG Fallback Layer (Displayed if external photo is blocked/offline) -->
+      <div id="hero-svg-fallback" class="hidden absolute inset-0 w-full h-full bg-obsidian flex items-center justify-end overflow-hidden pointer-events-none">
+        <svg class="w-full h-full opacity-35" viewBox="0 0 1440 720" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="duskGlow" cx="72%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#CC5500" stop-opacity="0.55" />
+              <stop offset="50%" stop-color="#008080" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#1E242B" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="1440" height="720" fill="url(#duskGlow)" />
+          <!-- Globe Meridians -->
+          <circle cx="1060" cy="340" r="260" stroke="#008080" stroke-width="2" stroke-dasharray="6 6" />
+          <ellipse cx="1060" cy="340" rx="130" ry="260" stroke="#D4AF37" stroke-width="1.5" stroke-opacity="0.6" />
+          <path d="M800 340H1320" stroke="#008080" stroke-width="1.5" />
+          <path d="M830 230H1290" stroke="#008080" stroke-width="1.2" />
+          <path d="M830 450H1290" stroke="#008080" stroke-width="1.2" />
+          <!-- Stylized Wide-Body Cargo Freighter Silhouette -->
+          <path d="M760 365L995 305L1145 215L1175 225L1075 315L1255 290L1305 245L1325 252L1292 315L1330 330L1285 342L1060 360L975 435L945 430L1002 365L785 385L760 365Z" fill="#F4F1EA" fill-opacity="0.85" />
+          <!-- Cargo Containers -->
+          <rect x="850" y="510" width="90" height="46" rx="4" fill="#CC5500" fill-opacity="0.7" />
+          <rect x="950" y="510" width="90" height="46" rx="4" fill="#008080" fill-opacity="0.7" />
+          <rect x="1050" y="510" width="90" height="46" rx="4" fill="#D4AF37" fill-opacity="0.65" />
+          <rect x="900" y="458" width="90" height="46" rx="4" fill="#008080" fill-opacity="0.8" />
+          <rect x="1000" y="458" width="90" height="46" rx="4" fill="#CC5500" fill-opacity="0.8" />
+        </svg>
+      </div>
+
+      <!-- Full-Bleed International Air Cargo Freighter at Dusk Photograph -->
+      <img
+        src="https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?auto=format&fit=crop&w=1920&q=85"
+        onerror="this.style.display='none'; document.getElementById('hero-svg-fallback').classList.remove('hidden');"
+        alt="Wide-body international air cargo freighter plane loaded with containers at dusk logistics hub"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+      />
+
+      <!-- Editorial Obsidian Slate & Oceanic Teal Gradient Overlay -->
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(102deg, rgba(30, 36, 43, 0.94) 0%, rgba(30, 36, 43, 0.82) 46%, rgba(0, 128, 128, 0.56) 100%);"
+      ></div>
+
+      <!-- Subtle Bottom Vignette for Crisp Typography Contrast -->
+      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-obsidian/85 to-transparent pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-28">
+        <div class="max-w-3xl space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-obsidian/75 backdrop-blur-md border border-goldbrand/45 text-xs font-semibold text-goldbrand shadow-sm">
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+            <span>patadigitalmall.com &bull; Reliable Air &amp; Sea Sourcing to <span id="hero-location-label" class="underline decoration-goldbrand/70">Nairobi Metro</span></span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.12]">
+            Your Trusted Partner to Source &amp; Ship
+            <span class="text-tealbrand">From China</span>
+            to Your <span class="text-terracotta">Doorstep</span>
+          </h1>
+
+          <p class="text-base sm:text-lg lg:text-xl text-white/85 max-w-2xl leading-relaxed">
+            Whether you are shopping for personal use, launching a retail brand, or ordering wholesale air and sea freight, <strong class="text-terracotta font-semibold">patadigitalmall.com</strong> handles factory verification, pre-shipment quality inspection, customs clearance, and doorstep delivery across Kenya.
+          </p>
+
+          <!-- Primary Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <button onclick="scrollToSection('mega-catalogs-section')" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-display font-bold text-sm shadow-xl shadow-terracotta/30 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+              Explore Catalogs
+            </button>
+
+            <button onclick="openWhatsAppModal()" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-[#1E8E5A] hover:bg-[#167347] text-white font-display font-bold text-sm shadow-xl shadow-black/30 border border-white/15 transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              Direct WhatsApp Sourcing
+            </button>
+
+            <button onclick="openSourcingModal()" class="inline-flex items-center gap-2.5 px-6 py-4 rounded-xl bg-tealbrand hover:bg-tealbrand-dark text-white font-display font-bold text-sm shadow-xl shadow-tealbrand/30 border border-white/15 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              Request Unlisted Item
+            </button>
+          </div>
+
+          <!-- Key Trust Metrics Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-white/15 max-w-2xl">
+            <div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-tealbrand">All Categories</div>
+              <div class="text-xs font-bold text-white mt-0.5">Curated Catalogs</div>
+              <div class="text-[11px] text-white/65">Electronics, Auto, Decor, Apparel &amp; More</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-goldbrand">100% Verified</div>
+              <div class="text-xs font-bold text-white mt-0.5">Suppliers &amp; Audits</div>
+              <div class="text-[11px] text-white/65">Guangzhou &amp; Yiwu Pre-Flight QC</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-2xl sm:text-3xl text-terracotta">Air &amp; Sea</div>
+              <div class="text-xs font-bold text-white mt-0.5">Doorstep Delivery</div>
+              <div class="text-[11px] text-white/65">Customs Cleared Across Kenya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Category Visual Cards Section -->
+    <section id="mega-catalogs-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-tealbrand">Curated Sourcing Corridors</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian mt-1">Explore Catalogs</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-obsidian/70 max-w-md">
+          Browse all specialized categories below to filter verified factory stock ready for air express or consolidated sea freight.
+        </p>
+      </div>
+
+      <div id="mega-category-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated via JavaScript with High-Resolution Photography + SVG Fallbacks -->
+      </div>
+    </section>
+
+    <!-- Direct WhatsApp Sourcing Desk Banner -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="bg-obsidian text-white rounded-3xl p-6 sm:p-8 border border-white/10 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tealbrand/25 border border-tealbrand/50 text-goldbrand text-[11px] font-bold">
+            <span class="w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span>
+            Live China-Kenya WhatsApp Sourcing Desk
+          </div>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl">
+            Tell Us Exactly What You Want to Source on WhatsApp
+          </h3>
+          <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
+            Have a photo, product description, or 1688/Alibaba link? Explain what you need directly to our sourcing specialists on WhatsApp (<span id="banner-wa-display" class="font-mono font-bold text-goldbrand">+254 700 000 000</span>) for instant factory pricing and shipping quotes.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button onclick="openWhatsAppModal()" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#1E8E5A] hover:bg-[#167347] text-white font-display font-bold text-xs sm:text-sm shadow-lg transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            Explain What You Want &amp; Chat
+          </button>
+          <button onclick="openWhatsAppModal(true)" class="px-4 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-display font-bold text-xs border border-white/15 transition">
+            Set WhatsApp Number
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Featured Catalog Items Grid Section -->
+    <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta">Direct Factory Sourcing</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian mt-1">Featured Ready-to-Source &amp; Ready-Stock Items</h2>
+          <p class="text-sm text-obsidian/70 mt-1 max-w-2xl">Every item includes physical factory verification in Guangzhou/Yiwu, pre-shipment photo inspection, and all-inclusive doorstep delivery.</p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="category-tabs" class="flex flex-wrap gap-2">
+          <button onclick="filterCategory('All')" data-cat="All" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-obsidian text-white transition">All Catalogs</button>
+          <button onclick="filterCategory('Electronics')" data-cat="Electronics" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-obsidian/80 border border-obsidian/10 hover:border-terracotta transition">Electronics</button>
+          <button onclick="filterCategory('Auto')" data-cat="Auto" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-obsidian/80 border border-obsidian/10 hover:border-terracotta transition">Auto Parts</button>
+          <button onclick="filterCategory('Home Decor')" data-cat="Home Decor" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-obsidian/80 border border-obsidian/10 hover:border-terracotta transition">Home Decor</button>
+          <button onclick="filterCategory('Footwear & Apparel')" data-cat="Footwear & Apparel" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-obsidian/80 border border-obsidian/10 hover:border-terracotta transition">Footwear &amp; Apparel</button>
+          <button onclick="filterCategory('Beauty & Wellness')" data-cat="Beauty & Wellness" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-obsidian/80 border border-obsidian/10 hover:border-terracotta transition">Beauty &amp; Wellness</button>
+          <button onclick="filterCategory('Wholesale Startup Kits')" data-cat="Wholesale Startup Kits" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-obsidian/80 border border-obsidian/10 hover:border-terracotta transition">Startup Kits</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated via JavaScript -->
+      </div>
+    </section>
+
+    <!-- How Pata Digital Mall Works (4-Step Editorial Strip) -->
+    <section id="how-it-works" class="bg-white border-y border-obsidian/10 py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-tealbrand">Zero-Risk Cross-Border Trade</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-obsidian mt-1">How Doorstep Sourcing Works</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-alabaster rounded-2xl p-6 border border-obsidian/10">
+            <div class="w-10 h-10 rounded-xl bg-terracotta text-white font-display font-extrabold flex items-center justify-center mb-4">01</div>
+            <h3 class="font-display font-bold text-base text-obsidian">Select or Request Link</h3>
+            <p class="text-xs text-obsidian/70 mt-2 leading-relaxed">Browse our curated catalogs or paste any 1688, Alibaba, or Taobao product link for an instant KES quote.</p>
+          </div>
+          <div class="bg-alabaster rounded-2xl p-6 border border-obsidian/10">
+            <div class="w-10 h-10 rounded-xl bg-tealbrand text-white font-display font-extrabold flex items-center justify-center mb-4">02</div>
+            <h3 class="font-display font-bold text-base text-obsidian">Supplier Audit &amp; Pay in KES</h3>
+            <p class="text-xs text-obsidian/70 mt-2 leading-relaxed">Pay safely via M-Pesa or Bank Transfer in KES. Our China team verifies the factory license and pays the supplier.</p>
+          </div>
+          <div class="bg-alabaster rounded-2xl p-6 border border-obsidian/10">
+            <div class="w-10 h-10 rounded-xl bg-goldbrand text-obsidian font-display font-extrabold flex items-center justify-center mb-4">03</div>
+            <h3 class="font-display font-bold text-base text-obsidian">Warehouse QC Inspection</h3>
+            <p class="text-xs text-obsidian/70 mt-2 leading-relaxed">Every carton is opened at our Guangzhou warehouse, photographed, weighed, and consolidated before flight or vessel departure.</p>
+          </div>
+          <div class="bg-alabaster rounded-2xl p-6 border border-obsidian/10">
+            <div class="w-10 h-10 rounded-xl bg-obsidian text-white font-display font-extrabold flex items-center justify-center mb-4">04</div>
+            <h3 class="font-display font-bold text-base text-obsidian">Customs &amp; Doorstep Drop</h3>
+            <p class="text-xs text-obsidian/70 mt-2 leading-relaxed">We clear KRA/KEBS documentation and dispatch directly to your home, shop, or office anywhere in Kenya.</p>
+          </div>
+        </div>
+
+        <!-- Supported Payment Systems Trust Strip (M-Pesa & Kenyan Banks) -->
+        <div class="mt-10 pt-8 border-t border-obsidian/10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta">Secure KES &amp; USD Settlement</span>
+            <h3 class="font-display font-bold text-base text-obsidian mt-0.5">Official Payment Systems Supported</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-[#43B02A]/10 border border-[#43B02A]/35 text-[#2E7D1B] font-display font-extrabold text-xs">M-PESA Express &amp; Paybill</span>
+            <span class="px-3.5 py-2 rounded-xl bg-tealbrand-light border border-tealbrand/30 text-tealbrand font-display font-extrabold text-xs">KCB Bank Kenya</span>
+            <span class="px-3.5 py-2 rounded-xl bg-terracotta-light border border-terracotta/30 text-terracotta font-display font-extrabold text-xs">Equity Bank</span>
+            <span class="px-3.5 py-2 rounded-xl bg-alabaster border border-obsidian/15 text-obsidian font-display font-extrabold text-xs">NCBA Bank</span>
+            <span class="px-3.5 py-2 rounded-xl bg-alabaster border border-obsidian/15 text-obsidian font-display font-extrabold text-xs">Co-operative Bank</span>
+            <span class="px-3.5 py-2 rounded-xl bg-goldbrand-light border border-goldbrand/45 text-obsidian font-display font-extrabold text-xs">Visa / Mastercard</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: BRAND IDENTITY GUIDELINES & INTERACTIVE MERCH STUDIO          -->
+  <!-- ===================================================================== -->
+  <section id="brand-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+
+    <!-- Header Banner -->
+    <div class="bg-obsidian text-white rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-goldbrand">Official Visual Identity System</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-1">Pata Digital Mall Brand Guidelines</h2>
+        <p class="text-sm text-white/75 mt-2 max-w-2xl">
+          Crafted to stand apart from generic e-commerce templates—combining architectural typography, maritime logistics trust, and warm terracotta luxury across digital interfaces and physical staff apparel.
+        </p>
+      </div>
+      <button onclick="switchMainView('store')" class="px-5 py-3 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-display font-bold text-xs uppercase tracking-wider shrink-0 transition">
+        &larr; Back to Live Storefront
+      </button>
+    </div>
+
+    <!-- Grid: Logo Construction + Color Palette with Click-to-Copy -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- Logo Anatomy & Lockups -->
+      <div class="lg:col-span-5 bg-white rounded-2xl p-7 border border-obsidian/10 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-tealbrand">01 &bull; Monogram &amp; Wordmark Lockup</span>
+          <h3 class="font-display font-bold text-xl text-obsidian mt-1">Logo Anatomy</h3>
+          <p class="text-xs text-obsidian/70 mt-1.5 leading-relaxed">
+            The bold geometric <strong>P</strong> anchors brand stability while interlocking globe meridians signify global China-to-Kenya trade corridors.
+          </p>
+
+          <!-- Light & Dark Lockup Showcase -->
+          <div class="mt-6 space-y-4">
+            <!-- Primary Light Lockup -->
+            <div class="bg-alabaster rounded-2xl p-6 border border-obsidian/10 flex flex-col items-center text-center">
+              <svg class="w-16 h-16 mb-3" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="26" stroke="#CC5500" stroke-width="2.75" />
+                <ellipse cx="32" cy="32" rx="13" ry="26" stroke="#CC5500" stroke-width="2" />
+                <path d="M7 24H57" stroke="#CC5500" stroke-width="2" />
+                <path d="M7 40H57" stroke="#CC5500" stroke-width="2" />
+                <path d="M21 12H36.5C44.5081 12 50 17.1487 50 24.5C50 31.8513 44.5081 37 36.5 37H29.5V52H21V12ZM29.5 19.5V29.5H35.8C39.6 29.5 41.8 27.5 41.8 24.5C41.8 21.5 39.6 19.5 35.8 19.5H29.5Z" fill="#CC5500" />
+              </svg>
+              <div class="font-display font-extrabold text-2xl tracking-tight">
+                <span class="text-tealbrand">Pata</span>
+                <span class="text-terracotta">Digital</span>
+                <span class="text-tealbrand">Mall</span>
+              </div>
+              <span class="text-[11px] font-medium text-obsidian/55 mt-1">Primary Stacked Lockup on Warm Alabaster</span>
+            </div>
+
+            <!-- Dark Surface Lockup -->
+            <div class="bg-obsidian rounded-2xl p-5 flex items-center justify-center gap-4">
+              <svg class="w-12 h-12 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="26" stroke="#CC5500" stroke-width="2.75" />
+                <ellipse cx="32" cy="32" rx="13" ry="26" stroke="#CC5500" stroke-width="2" />
+                <path d="M7 24H57" stroke="#CC5500" stroke-width="2" />
+                <path d="M7 40H57" stroke="#CC5500" stroke-width="2" />
+                <path d="M21 12H36.5C44.5081 12 50 17.1487 50 24.5C50 31.8513 44.5081 37 36.5 37H29.5V52H21V12ZM29.5 19.5V29.5H35.8C39.6 29.5 41.8 27.5 41.8 24.5C41.8 21.5 39.6 19.5 35.8 19.5H29.5Z" fill="#CC5500" />
+              </svg>
+              <div class="font-display font-extrabold text-xl tracking-tight">
+                <span class="text-tealbrand">Pata</span>
+                <span class="text-terracotta">Digital</span>
+                <span class="text-tealbrand">Mall</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-obsidian/10 flex justify-between text-xs text-obsidian/65">
+          <span>Display: <strong>Montserrat Bold</strong></span>
+          <span>Body: <strong>Plus Jakarta Sans</strong></span>
+        </div>
+      </div>
+
+      <!-- Color Swatches (Click to Copy Hex) -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-7 border border-obsidian/10 shadow-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta">02 &bull; Proprietary Color System</span>
+            <h3 class="font-display font-bold text-xl text-obsidian mt-1">Click Any Swatch to Copy Hex Code</h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+          <!-- Terracotta Silk -->
+          <button onclick="copyHex('#CC5500', 'Terracotta Silk')" class="group text-left rounded-2xl border border-obsidian/10 overflow-hidden hover:shadow-md transition">
+            <div class="h-20 bg-[#CC5500] flex items-end justify-between p-3.5 text-white">
+              <span class="font-display font-bold text-sm">Terracotta Silk</span>
+              <span class="text-xs font-mono bg-black/25 px-2 py-0.5 rounded-md group-hover:bg-black/40">#CC5500</span>
+            </div>
+            <div class="p-3.5 bg-alabaster-card text-xs text-obsidian/75">
+              Primary CTAs, monogram emblem, and the <strong>Digital</strong> wordmark accent.
+            </div>
+          </button>
+
+          <!-- Oceanic Teal -->
+          <button onclick="copyHex('#008080', 'Oceanic Teal')" class="group text-left rounded-2xl border border-obsidian/10 overflow-hidden hover:shadow-md transition">
+            <div class="h-20 bg-[#008080] flex items-end justify-between p-3.5 text-white">
+              <span class="font-display font-bold text-sm">Oceanic Teal</span>
+              <span class="text-xs font-mono bg-black/25 px-2 py-0.5 rounded-md group-hover:bg-black/40">#008080</span>
+            </div>
+            <div class="p-3.5 bg-alabaster-card text-xs text-obsidian/75">
+              Logistics trust badges, <strong>Pata</strong> &amp; <strong>Mall</strong> wordmark, and secondary CTAs.
+            </div>
+          </button>
+
+          <!-- Sovereign Gold -->
+          <button onclick="copyHex('#D4AF37', 'Sovereign Gold')" class="group text-left rounded-2xl border border-obsidian/10 overflow-hidden hover:shadow-md transition">
+            <div class="h-20 bg-[#D4AF37] flex items-end justify-between p-3.5 text-obsidian">
+              <span class="font-display font-bold text-sm">Sovereign Gold</span>
+              <span class="text-xs font-mono bg-white/45 px-2 py-0.5 rounded-md group-hover:bg-white/70">#D4AF37</span>
+            </div>
+            <div class="p-3.5 bg-alabaster-card text-xs text-obsidian/75">
+              100% Verified Supplier seals, VIP wholesale tiers, and luxury packaging foil.
+            </div>
+          </button>
+
+          <!-- Obsidian Slate -->
+          <button onclick="copyHex('#1E242B', 'Obsidian Slate')" class="group text-left rounded-2xl border border-obsidian/10 overflow-hidden hover:shadow-md transition">
+            <div class="h-20 bg-[#1E242B] flex items-end justify-between p-3.5 text-white">
+              <span class="font-display font-bold text-sm">Obsidian Slate</span>
+              <span class="text-xs font-mono bg-white/15 px-2 py-0.5 rounded-md group-hover:bg-white/25">#1E242B</span>
+            </div>
+            <div class="p-3.5 bg-alabaster-card text-xs text-obsidian/75">
+              Executive polo uniforms, dark hero surfaces, and high-contrast editorial ink.
+            </div>
+          </button>
+
+          <!-- Warm Alabaster -->
+          <button onclick="copyHex('#F4F1EA', 'Warm Alabaster')" class="sm:col-span-2 group text-left rounded-2xl border border-obsidian/10 overflow-hidden hover:shadow-md transition">
+            <div class="h-14 bg-[#F4F1EA] flex items-center justify-between px-4 text-obsidian border-b border-obsidian/10">
+              <span class="font-display font-bold text-sm">Warm Alabaster (Editorial Canvas)</span>
+              <span class="text-xs font-mono bg-obsidian/10 px-2.5 py-0.5 rounded-md">#F4F1EA</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Apparel & QR Code Merch Mockup Studio -->
+    <div class="bg-white rounded-3xl p-7 sm:p-9 border border-obsidian/10 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-obsidian/10">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-tealbrand">03 &bull; Uniform &amp; Streetwear Merch Studio</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-obsidian mt-1">Interactive Polo &amp; T-Shirt Mockup with Scan-to-Shop QR</h3>
+        </div>
+
+        <!-- Garment Color & View Controls -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="inline-flex rounded-xl bg-alabaster p-1 border border-obsidian/10">
+            <button id="merch-front-btn" onclick="setMerchSide('front')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian text-white transition">Front Chest</button>
+            <button id="merch-back-btn" onclick="setMerchSide('back')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-obsidian/75 hover:text-obsidian transition">Back QR Code</button>
+          </div>
+
+          <div class="flex items-center gap-2 bg-alabaster px-3 py-1.5 rounded-xl border border-obsidian/10">
+            <span class="text-[11px] font-bold text-obsidian/60">Fabric:</span>
+            <button onclick="setMerchColor('#1E242B', 'Obsidian Slate')" title="Obsidian Slate" class="w-6 h-6 rounded-full bg-[#1E242B] ring-2 ring-offset-1 ring-terracotta"></button>
+            <button onclick="setMerchColor('#008080', 'Oceanic Teal')" title="Oceanic Teal" class="w-6 h-6 rounded-full bg-[#008080] border border-white"></button>
+            <button onclick="setMerchColor('#CC5500', 'Terracotta Silk')" title="Terracotta Silk" class="w-6 h-6 rounded-full bg-[#CC5500] border border-white"></button>
+            <button onclick="setMerchColor('#FAF8F5', 'Alabaster White')" title="Alabaster White" class="w-6 h-6 rounded-full bg-[#FAF8F5] border border-obsidian/30"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Garment Display Stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mt-8">
+        <div class="lg:col-span-7 bg-alabaster rounded-2xl p-8 flex flex-col items-center justify-center border border-obsidian/10 relative min-h-[380px]">
+          <span id="merch-caption" class="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white text-obsidian border border-obsidian/10">
+            Front View &bull; Obsidian Slate Polo
+          </span>
+
+          <!-- Crisp SVG Garment Silhouette with Dynamic Fabric Fill -->
+          <div class="relative w-72 sm:w-80">
+            <svg viewBox="0 0 360 380" class="w-full h-auto drop-shadow-xl" xmlns="http://www.w3.org/2000/svg">
+              <!-- Polo Shirt Body -->
+              <path id="garment-body" d="M115 38 L145 28 Q180 42 215 28 L245 38 L325 88 L295 148 L262 128 L262 348 Q180 356 98 348 L98 128 L65 148 L35 88 Z" fill="#1E242B" stroke="#0F1317" stroke-width="2" />
+              <!-- Collar & Placket Details -->
+              <path d="M138 30 L180 62 L222 30 L212 24 Q180 38 148 24 Z" fill="rgba(255,255,255,0.12)" />
+              <rect x="173" y="56" width="14" height="58" rx="3" fill="rgba(0,0,0,0.22)" />
+              <circle cx="180" cy="72" r="2.5" fill="#D4AF37" />
+              <circle cx="180" cy="94" r="2.5" fill="#D4AF37" />
+            </svg>
+
+            <!-- FRONT PRINT OVERLAY (Centered Brand Lockup) -->
+            <div id="merch-front-overlay" class="absolute inset-0 flex flex-col items-center justify-center pt-10 pointer-events-none">
+              <div class="bg-white/95 backdrop-blur-sm px-4 py-3 rounded-xl shadow-md border border-obsidian/10 flex flex-col items-center">
+                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="26" stroke="#CC5500" stroke-width="3" />
+                  <ellipse cx="32" cy="32" rx="13" ry="26" stroke="#CC5500" stroke-width="2.2" />
+                  <path d="M7 24H57" stroke="#CC5500" stroke-width="2.2" />
+                  <path d="M7 40H57" stroke="#CC5500" stroke-width="2.2" />
+                  <path d="M21 12H36.5C44.5081 12 50 17.1487 50 24.5C50 31.8513 44.5081 37 36.5 37H29.5V52H21V12ZM29.5 19.5V29.5H35.8C39.6 29.5 41.8 27.5 41.8 24.5C41.8 21.5 39.6 19.5 35.8 19.5H29.5Z" fill="#CC5500" />
+                </svg>
+                <div class="font-display font-extrabold text-xs tracking-tight mt-1.5">
+                  <span class="text-tealbrand">Pata</span>
+                  <span class="text-terracotta">Digital</span>
+                  <span class="text-tealbrand">Mall</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BACK PRINT OVERLAY (High-Contrast QR Code for patadigitalmall.com) -->
+            <div id="merch-back-overlay" class="hidden absolute inset-0 flex flex-col items-center justify-center pt-6 pointer-events-none">
+              <div class="bg-white p-3.5 rounded-2xl shadow-lg border-2 border-goldbrand flex flex-col items-center">
+                <!-- Crisp Vector QR Matrix -->
+                <svg class="w-24 h-24 text-obsidian" viewBox="0 0 100 100" fill="currentColor">
+                  <path d="M10 10h25v25H10V10zm5 5v15h15V15H15zm5 5h5v5h-5v-5zm45-10h25v25H65V10zm5 5v15h15V15H70zm5 5h5v5h-5v-5zM10 65h25v25H10V65zm5 5v15h15V70H15zm5 5h5v5h-5v-5zm25-65h10v10H45V10zm0 15h5v10h-5V25zm10 5h5v15h-5V30zM10 45h15v5H10v-5zm20 0h10v10H30V45zm15 5h10v10H45V50zm15-5h15v5H60v-5zm20 0h10v15H80V45zM45 65h15v5H45v-5zm20 5h10v10H65V70zm15-5h10v10H80V65zM45 80h10v10H45V80zm20 5h25v5H65v-5z"/>
+                </svg>
+                <span class="font-display font-extrabold text-[10px] text-terracotta mt-1.5 tracking-tight">SCAN TO SOURCE</span>
+                <span class="text-[9px] font-bold text-tealbrand">patadigitalmall.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Merch Specification Notes -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="p-5 rounded-2xl bg-alabaster border border-obsidian/10">
+            <h4 class="font-display font-bold text-base text-obsidian">Front Emblem &amp; Wordmark</h4>
+            <p class="text-xs text-obsidian/75 mt-1.5 leading-relaxed">
+              High-density satin embroidery featuring the Terracotta Silk (<code>#CC5500</code>) geometric P-Globe icon centered above the two-tone <strong>Pata Digital Mall</strong> wordmark.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-alabaster border border-obsidian/10">
+            <h4 class="font-display font-bold text-base text-obsidian">Back Scannable QR Portal</h4>
+            <p class="text-xs text-obsidian/75 mt-1.5 leading-relaxed">
+              Positioned below the nape yoke on logistics team polos and delivery rider tees—allowing Kenyan walk-in buyers to scan directly to <strong>patadigitalmall.com</strong>.
+            </p>
+          </div>
+          <button onclick="copyHex('https://patadigitalmall.com', 'Website URL')" class="w-full py-3 rounded-xl bg-obsidian hover:bg-obsidian-soft text-white font-display font-bold text-xs uppercase tracking-wider transition">
+            Copy QR Destination URL (patadigitalmall.com)
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: REQUEST UNLISTED ITEM & SOURCING QUOTE                         -->
+  <!-- ===================================================================== -->
+  <div id="sourcing-modal" class="hidden fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-obsidian/10 relative">
+      <button onclick="closeSourcingModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-alabaster hover:bg-obsidian/10 flex items-center justify-center text-obsidian font-bold">
+        &times;
+      </button>
+
+      <span class="text-[11px] font-extrabold uppercase tracking-widest text-tealbrand">Custom Factory Sourcing</span>
+      <h3 class="font-display font-extrabold text-xl text-obsidian mt-1">Request Any Unlisted Item from China</h3>
+      <p class="text-xs text-obsidian/70 mt-1">Paste an Alibaba, 1688, Made-in-China link or describe the product. Our Guangzhou sourcing desk responds within 2 hours.</p>
+
+      <form onsubmit="submitSourcingRequest(event)" class="space-y-4 mt-5">
+        <div>
+          <label class="block text-xs font-bold text-obsidian mb-1">Product Name or Supplier URL *</label>
+          <input id="req-item-name" required type="text" placeholder="e.g., Commercial Espresso Machine or https://detail.1688.com/..." class="w-full bg-alabaster border border-obsidian/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-obsidian mb-1">Quantity Needed *</label>
+            <input id="req-qty" required type="number" min="1" value="10" class="w-full bg-alabaster border border-obsidian/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-obsidian mb-1">Preferred Freight</label>
+            <select id="req-freight" class="w-full bg-alabaster border border-obsidian/15 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-terracotta">
+              <option value="Air Express (5-7 Days)">Air Express (5–7 Days)</option>
+              <option value="Sea Cargo (30-40 Days)">Sea Cargo (30–40 Days)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-obsidian mb-1">WhatsApp / Phone Number (Kenya) *</label>
+          <input id="req-phone" required type="tel" placeholder="+254 7XX XXX XXX" class="w-full bg-alabaster border border-obsidian/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button type="submit" class="flex-1 py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-display font-bold text-sm shadow-md transition">
+            Submit Sourcing Request
+          </button>
+          <button type="button" onclick="closeSourcingModal(); openWhatsAppModal();" class="px-4 py-3.5 rounded-xl bg-[#1E8E5A] hover:bg-[#167347] text-white font-display font-bold text-xs transition">
+            Chat on WhatsApp Instead
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: DIRECT WHATSAPP SOURCING & CONFIGURABLE NUMBER                -->
+  <!-- ===================================================================== -->
+  <div id="whatsapp-modal" class="hidden fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-obsidian/10 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeWhatsAppModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-alabaster hover:bg-obsidian/10 flex items-center justify-center text-obsidian font-bold">
+        &times;
+      </button>
+
+      <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#1E8E5A]">Direct WhatsApp Sourcing</span>
+      <h3 class="font-display font-extrabold text-xl text-obsidian mt-1">Explain What You Want to Source</h3>
+      <p class="text-xs text-obsidian/70 mt-1">Describe your product, quantity, and target budget. Your message will open directly in WhatsApp with our China-Kenya sourcing team.</p>
+
+      <!-- Configurable WhatsApp Business Number Box -->
+      <div class="mt-4 p-3.5 rounded-2xl bg-alabaster border border-obsidian/15">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-obsidian/55 block">Active Sourcing WhatsApp Line</span>
+            <span id="modal-wa-current" class="font-mono font-extrabold text-sm text-obsidian">+254 700 000 000</span>
+          </div>
+          <button type="button" onclick="toggleWaEditor()" class="px-3 py-1.5 rounded-lg bg-white border border-obsidian/15 text-xs font-bold text-tealbrand hover:border-tealbrand transition">
+            Edit Number
+          </button>
+        </div>
+
+        <div id="wa-number-editor" class="hidden mt-3 pt-3 border-t border-obsidian/10 flex items-center gap-2">
+          <input
+            id="wa-number-input"
+            type="tel"
+            value="+254 700 000 000"
+            placeholder="e.g. +254 712 345 678"
+            class="flex-1 bg-white border border-obsidian/20 rounded-xl px-3 py-2 text-xs font-mono font-bold focus:outline-none focus:border-tealbrand"
+          />
+          <button type="button" onclick="saveWhatsAppNumber()" class="px-3.5 py-2 rounded-xl bg-tealbrand text-white text-xs font-bold">
+            Save
+          </button>
+        </div>
+      </div>
+
+      <form onsubmit="launchWhatsAppSourcing(event)" class="space-y-3.5 mt-4">
+        <div>
+          <label class="block text-xs font-bold text-obsidian mb-1">What would you like us to source? *</label>
+          <textarea
+            id="wa-item-desc"
+            required
+            rows="3"
+            placeholder="Explain product specifications, brand/model, color, size, or paste an Alibaba/1688 link..."
+            class="w-full bg-alabaster border border-obsidian/15 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1E8E5A]"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-obsidian mb-1">Estimated Quantity *</label>
+            <input id="wa-qty" required type="text" value="5 Units" placeholder="e.g., 1 piece / 50 cartons" class="w-full bg-alabaster border border-obsidian/15 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-[#1E8E5A]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-obsidian mb-1">Shipping Method</label>
+            <select id="wa-shipping" class="w-full bg-alabaster border border-obsidian/15 rounded-xl px-3.5 py-2 text-sm font-semibold focus:outline-none focus:border-[#1E8E5A]">
+              <option value="Air Express (5-7 Days)">Air Express (5–7 Days)</option>
+              <option value="Sea Cargo (30-40 Days)">Sea Cargo (30–40 Days)</option>
+              <option value="Advise Best Option">Advise Best Option</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-obsidian mb-1">Delivery Town in Kenya</label>
+          <input id="wa-city" type="text" value="Nairobi / Ruiru" class="w-full bg-alabaster border border-obsidian/15 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-[#1E8E5A]" />
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-[#1E8E5A] hover:bg-[#167347] text-white font-display font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          Send Sourcing Request on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: MY ORDERS TRACKING DRAWER                                      -->
+  <!-- ===================================================================== -->
+  <div id="orders-modal" class="hidden fixed inset-0 z-50 bg-obsidian/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-obsidian/10 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeOrdersModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-alabaster hover:bg-obsidian/10 flex items-center justify-center text-obsidian font-bold">
+        &times;
+      </button>
+
+      <span class="text-[11px] font-extrabold uppercase tracking-widest text-terracotta">Live Shipment Telemetry</span>
+      <h3 class="font-display font-extrabold text-xl text-obsidian mt-1">My Active China-to-Kenya Orders</h3>
+
+      <div id="orders-list-container" class="space-y-3 mt-5">
+        <!-- Populated dynamically from activeOrders -->
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-obsidian/10 flex items-center justify-between">
+        <span class="text-xs text-obsidian/65">Need live assistance on your shipment?</span>
+        <button onclick="closeOrdersModal(); openPataChat('Track PDM-8841');" class="px-3.5 py-2 rounded-xl bg-tealbrand text-white text-xs font-bold">
+          Ask Pata Bot
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER SHOPPING CART & MULTI-RAIL PAYMENT DRAWER                  -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-obsidian/60 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-6 shadow-2xl overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-obsidian/10">
+          <div>
+            <h3 class="font-display font-extrabold text-lg text-obsidian">Your Sourcing Cart &amp; Checkout</h3>
+            <p class="text-xs text-obsidian/60">Delivering to <span id="cart-location-text" class="font-bold text-tealbrand">Nairobi Metro</span></p>
+          </div>
+          <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-full bg-alabaster hover:bg-obsidian/10 flex items-center justify-center font-bold text-obsidian">
+            &times;
+          </button>
+        </div>
+
+        <div id="cart-items-container" class="mt-4 space-y-2.5 max-h-[34vh] overflow-y-auto pr-1">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Payment System Selector (M-Pesa, Kenyan Banks, Card) -->
+        <div class="mt-5 pt-4 border-t border-obsidian/10">
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider text-obsidian/60 mb-2">Select Payment System</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="pay-tab-mpesa" onclick="selectPaymentMethod('mpesa')" class="py-2.5 px-2 rounded-xl border-2 border-[#43B02A] bg-[#43B02A]/10 text-[#2E7D1B] font-display font-extrabold text-xs transition">
+              M-Pesa
+            </button>
+            <button type="button" id="pay-tab-bank" onclick="selectPaymentMethod('bank')" class="py-2.5 px-2 rounded-xl border border-obsidian/15 bg-alabaster text-obsidian font-display font-bold text-xs transition">
+              Kenyan Bank
+            </button>
+            <button type="button" id="pay-tab-card" onclick="selectPaymentMethod('card')" class="py-2.5 px-2 rounded-xl border border-obsidian/15 bg-alabaster text-obsidian font-display font-bold text-xs transition">
+              Visa / Card
+            </button>
+          </div>
+
+          <!-- M-Pesa Panel -->
+          <div id="pay-panel-mpesa" class="mt-3 p-3.5 rounded-2xl bg-alabaster border border-[#43B02A]/35 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-obsidian">M-Pesa Express (STK Push)</span>
+              <span class="font-mono text-[11px] font-bold text-[#2E7D1B]">Paybill: 522522</span>
+            </div>
+            <input id="mpesa-phone-input" type="tel" placeholder="Enter M-Pesa Phone (+254 7XX XXX XXX)" class="w-full bg-white border border-obsidian/15 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#43B02A]" />
+            <p class="text-[11px] text-obsidian/65">Or use Paybill <strong>522522</strong> &bull; Account: <strong>PATADIGITAL</strong></p>
+          </div>
+
+          <!-- Kenyan Bank Transfer Panel -->
+          <div id="pay-panel-bank" class="hidden mt-3 p-3.5 rounded-2xl bg-alabaster border border-tealbrand/35 space-y-2.5">
+            <label class="block text-xs font-bold text-obsidian">Choose Partner Bank (Pesalink / RTGS)</label>
+            <select id="bank-select" onchange="updateBankDetails(this.value)" class="w-full bg-white border border-obsidian/15 rounded-xl px-3 py-2 text-xs font-bold text-obsidian focus:outline-none focus:border-tealbrand">
+              <option value="KCB Bank Kenya">KCB Bank Kenya (KCB Paybill 522522)</option>
+              <option value="Equity Bank Kenya">Equity Bank Kenya (EazzyPay 247247)</option>
+              <option value="NCBA Bank Kenya">NCBA Bank Kenya (Loop / Pesalink)</option>
+              <option value="Co-operative Bank">Co-operative Bank of Kenya (MCo-opCash)</option>
+            </select>
+            <div id="bank-account-box" class="p-2.5 rounded-xl bg-white border border-obsidian/10 text-[11px] text-obsidian/80 space-y-0.5">
+              <div><strong>Account Name:</strong> Pata Digital Mall Ltd</div>
+              <div><strong>Account No:</strong> 1294857302 (KCB Biashara St)</div>
+              <div><strong>Swift / Branch:</strong> KCBLKENX &bull; Ref: PDM-KES</div>
+            </div>
+          </div>
+
+          <!-- Card Panel -->
+          <div id="pay-panel-card" class="hidden mt-3 p-3.5 rounded-2xl bg-alabaster border border-goldbrand/45 space-y-2">
+            <div class="text-xs font-bold text-obsidian">International &amp; Local Cards</div>
+            <input id="card-holder-input" type="text" placeholder="Cardholder Full Name" class="w-full bg-white border border-obsidian/15 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-terracotta" />
+            <p class="text-[11px] text-obsidian/65">3D-Secure Visa, Mastercard &amp; UnionPay gateway.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 mt-4 border-t border-obsidian/10 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-obsidian/60">Total Landed KES</span>
+          <span id="cart-total-kes" class="font-display font-extrabold text-xl text-terracotta">KES 0</span>
+        </div>
+        <button onclick="checkoutCart()" class="w-full py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-display font-bold text-sm shadow-md transition">
+          Confirm &amp; Pay Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING "PATA" ORDER & SOURCING CHATBOT ASSISTANT                    -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 left-5 z-40">
+    <!-- Chat Window -->
+    <div id="pata-chat-window" class="hidden mb-3 w-[340px] sm:w-[380px] bg-white rounded-3xl shadow-2xl border border-obsidian/15 overflow-hidden flex flex-col">
+      <!-- Chat Header -->
+      <div class="bg-obsidian text-white px-4 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-alabaster flex items-center justify-center border border-terracotta/40 shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="26" stroke="#CC5500" stroke-width="3" />
+              <ellipse cx="32" cy="32" rx="13" ry="26" stroke="#CC5500" stroke-width="2.2" />
+              <path d="M7 24H57" stroke="#CC5500" stroke-width="2.2" />
+              <path d="M7 40H57" stroke="#CC5500" stroke-width="2.2" />
+              <path d="M21 12H36.5C44.5081 12 50 17.1487 50 24.5C50 31.8513 44.5081 37 36.5 37H29.5V52H21V12ZM29.5 19.5V29.5H35.8C39.6 29.5 41.8 27.5 41.8 24.5C41.8 21.5 39.6 19.5 35.8 19.5H29.5Z" fill="#CC5500" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-extrabold text-sm">Pata</span>
+              <span class="w-2 h-2 rounded-full bg-[#25D366]"></span>
+            </div>
+            <span class="text-[11px] text-white/70 block">Order Tracking &amp; Sourcing Assistant</span>
+          </div>
+        </div>
+        <button onclick="togglePataChat(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">
+          &times;
+        </button>
+      </div>
+
+      <!-- Messages Stream -->
+      <div id="pata-chat-messages" class="p-4 bg-alabaster h-72 overflow-y-auto space-y-3 text-xs">
+        <div class="bg-white p-3 rounded-2xl rounded-tl-xs border border-obsidian/10 text-obsidian shadow-2xs">
+          Jambo! I am <strong>Pata</strong>, your Pata Digital Mall assistant. Ask me to track your order (e.g., <strong>PDM-8841</strong> or <strong>PDM-8790</strong>), check Air vs Sea shipping rates, or help with M-Pesa &amp; Bank payments!
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-3 py-2 bg-white border-t border-obsidian/10 flex gap-1.5 overflow-x-auto">
+        <button onclick="sendPataPrompt('Track PDM-8841')" class="shrink-0 px-2.5 py-1 rounded-lg bg-tealbrand-light text-tealbrand font-bold text-[11px] hover:bg-tealbrand hover:text-white transition">
+          Track PDM-8841
+        </button>
+        <button onclick="sendPataPrompt('Track PDM-8790')" class="shrink-0 px-2.5 py-1 rounded-lg bg-tealbrand-light text-tealbrand font-bold text-[11px] hover:bg-tealbrand hover:text-white transition">
+          Track PDM-8790
+        </button>
+        <button onclick="sendPataPrompt('Air vs Sea Shipping')" class="shrink-0 px-2.5 py-1 rounded-lg bg-alabaster text-obsidian font-bold text-[11px] border border-obsidian/10 hover:border-terracotta transition">
+          Air vs Sea
+        </button>
+        <button onclick="sendPataPrompt('M-Pesa & Bank Payments')" class="shrink-0 px-2.5 py-1 rounded-lg bg-alabaster text-obsidian font-bold text-[11px] border border-obsidian/10 hover:border-terracotta transition">
+          Payments
+        </button>
+      </div>
+
+      <!-- Chat Input Form -->
+      <form onsubmit="handlePataSubmit(event)" class="p-2.5 bg-white border-t border-obsidian/10 flex items-center gap-2">
+        <input
+          id="pata-chat-input"
+          type="text"
+          placeholder="Ask Pata about your order ID or sourcing..."
+          class="flex-1 bg-alabaster border border-obsidian/15 rounded-xl px-3 py-2 text-xs text-obsidian focus:outline-none focus:border-tealbrand"
+        />
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-display font-bold text-xs transition">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Trigger Button -->
+    <button
+      onclick="togglePataChat()"
+      class="inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-tealbrand hover:bg-tealbrand-dark text-white font-display font-bold text-xs sm:text-sm shadow-2xl border-2 border-white/20 transition"
+    >
+      <span class="w-6 h-6 rounded-full bg-terracotta text-white font-extrabold text-xs flex items-center justify-center">P</span>
+      <span>Chat with Pata</span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian text-white/75 border-t border-white/10 py-10 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="26" stroke="#CC5500" stroke-width="3" />
+            <ellipse cx="32" cy="32" rx="13" ry="26" stroke="#CC5500" stroke-width="2" />
+            <path d="M7 24H57" stroke="#CC5500" stroke-width="2" />
+            <path d="M7 40H57" stroke="#CC5500" stroke-width="2" />
+            <path d="M21 12H36.5C44.5081 12 50 17.1487 50 24.5C50 31.8513 44.5081 37 36.5 37H29.5V52H21V12ZM29.5 19.5V29.5H35.8C39.6 29.5 41.8 27.5 41.8 24.5C41.8 21.5 39.6 19.5 35.8 19.5H29.5Z" fill="#CC5500" />
+          </svg>
+          <span class="font-display font-extrabold text-base">
+            <span class="text-tealbrand">Pata</span>
+            <span class="text-terracotta">Digital</span>
+            <span class="text-tealbrand">Mall</span>
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] font-bold">
+          <span class="px-2.5 py-1 rounded-md bg-white/10 text-[#6EE76B]">M-Pesa Paybill 522522</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/10 text-white">KCB Bank</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/10 text-white">Equity Bank</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/10 text-white">NCBA</span>
+          <span class="px-2.5 py-1 rounded-md bg-white/10 text-white">Co-op Bank</span>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+        <p>&copy; 2026 patadigitalmall.com &bull; Guangzhou &bull; Yiwu &bull; Nairobi &bull; Ruiru. All Rights Reserved.</p>
+        <button onclick="openWhatsAppModal()" class="text-goldbrand hover:underline font-semibold">
+          Direct WhatsApp Sourcing: <span id="footer-wa-display">+254 700 000 000</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE APPLICATION LOGIC                                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // 6 Curated Catalog Category Cards with High-Resolution Photography + SVG Fallbacks
+    const megaCategories = [
+      {
+        id: 'Electronics',
+        title: 'Electronics & Smart Gadgets',
+        subtitle: 'POS Systems, Solar Inverters & Smart Devices',
+        count: '1,420+ Verified SKUs',
+        image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'Auto',
+        title: 'Auto Parts & Accessories',
+        subtitle: 'Bi-LED Headlights, Android Screens & Filters',
+        count: '980+ Verified SKUs',
+        image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'Home Decor',
+        title: 'Modern Home & Decor',
+        subtitle: 'Nordic Lighting, Smart Locks & Interior Fixtures',
+        count: '1,150+ Verified SKUs',
+        image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'Footwear & Apparel',
+        title: 'Footwear & Apparel',
+        subtitle: 'Premium Sneakers, Boutique Wear & Uniforms',
+        count: '2,300+ Verified SKUs',
+        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'Beauty & Wellness',
+        title: 'Beauty & Wellness Tools',
+        subtitle: 'Salon Steamers, UV Lamps & Skincare Devices',
+        count: '760+ Verified SKUs',
+        image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'Wholesale Startup Kits',
+        title: 'Wholesale Startup Kits',
+        subtitle: 'Ready-to-Resell Retail Bundles & Commercial Gear',
+        count: '410+ Verified Bundles',
+        image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80',
+      },
+    ];
+
+    // 8 Featured Ready-to-Source & Ready-Stock Products
+    const catalogProducts = [
+      {
+        id: 'pdm-101',
+        name: 'Smart Android 13 POS Terminal (58mm Thermal Printer)',
+        category: 'Electronics',
+        priceKes: 16500,
+        freight: 'Air Express',
+        eta: '5–7 Days',
+        supplier: 'Shenzhen Sunmi-Tech Co.',
+        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'pdm-102',
+        name: '3-Inch Bi-LED Projector Headlight Conversion Kit (Pair)',
+        category: 'Auto',
+        priceKes: 14800,
+        freight: 'Air Express',
+        eta: '5–7 Days',
+        supplier: 'Guangzhou Aozoom Auto',
+        image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'pdm-103',
+        name: 'Nordic Brushed Brass & Glass Chandelier Pendant',
+        category: 'Home Decor',
+        priceKes: 19200,
+        freight: 'Sea Cargo',
+        eta: '30–35 Days',
+        supplier: 'Zhongshan Guzhen Lighting',
+        image: 'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'pdm-104',
+        name: 'Full-Grain Leather Court Sneakers (Boutique Grade)',
+        category: 'Footwear & Apparel',
+        priceKes: 6400,
+        freight: 'Air Express',
+        eta: '5–7 Days',
+        supplier: 'Putian Prime Footwear',
+        image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'pdm-105',
+        name: '5kVA Pure Sine Wave Hybrid Solar Inverter (48V MPPT)',
+        category: 'Electronics',
+        priceKes: 68500,
+        freight: 'Sea Cargo',
+        eta: '30–38 Days',
+        supplier: 'Foshan Must Power',
+        image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'pdm-106',
+        name: 'Ionic Ozone Professional Salon Hair Steamer Stand',
+        category: 'Beauty & Wellness',
+        priceKes: 13900,
+        freight: 'Air Express',
+        eta: '6–8 Days',
+        supplier: 'Guangzhou BeautyTech',
+        image: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'pdm-107',
+        name: '50-Piece AMOLED Smartwatch Wholesale Startup Bundle',
+        category: 'Wholesale Startup Kits',
+        priceKes: 84000,
+        freight: 'Air Express',
+        eta: '5–7 Days',
+        supplier: 'Shenzhen WearFit Factory',
+        image: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'pdm-108',
+        name: 'Dual-Boiler Commercial Espresso Coffee Machine',
+        category: 'Wholesale Startup Kits',
+        priceKes: 112000,
+        freight: 'Sea Cargo',
+        eta: '32–40 Days',
+        supplier: 'Foshan Gemilai Appliances',
+        image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80',
+      },
+    ];
+
+    // State Management
+    let selectedCategory = 'All';
+    let searchQuery = '';
+    let cart = [];
+    let whatsappBusinessNumber = '+254 700 000 000';
+    let selectedPaymentMethod = 'mpesa';
+
+    // Live Trackable Orders Database (Used by My Orders & Pata Chatbot)
+    const activeOrders = [
+      {
+        id: 'PDM-8841',
+        title: 'Hybrid Solar Inverter 5kVA',
+        status: 'In Transit (Air)',
+        badgeClass: 'bg-tealbrand text-white',
+        borderClass: 'border-tealbrand/30',
+        details: 'Guangzhou QC Passed -> Departed CAN Airport -> Arriving JKIA Nairobi tomorrow at 14:30 EAT.',
+        eta: 'Tomorrow (Doorstep Courier)',
+      },
+      {
+        id: 'PDM-8790',
+        title: 'Wholesale Smartwatches (50 Units)',
+        status: 'Warehouse QC',
+        badgeClass: 'bg-goldbrand text-obsidian',
+        borderClass: 'border-goldbrand/40',
+        details: 'Inspection photos & weight verification completed at Yiwu Consolidation Hub. Scheduled for Friday air cargo manifest.',
+        eta: '4 Days',
+      },
+    ];
+
+    // Toast Notification Helper (Replaces alert)
+    function showToast(message, tone = 'terracotta') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const palette = {
+        terracotta: 'bg-obsidian text-white border-terracotta',
+        teal: 'bg-obsidian text-white border-tealbrand',
+        gold: 'bg-obsidian text-white border-goldbrand',
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto max-w-sm px-4 py-3 rounded-2xl border-l-4 shadow-xl text-xs font-semibold flex items-center gap-2.5 transition-all duration-300 ${palette[tone] || palette.terracotta}`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-goldbrand shrink-0"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // View Switcher: Storefront vs Brand Identity & Merch
+    function switchMainView(viewName) {
+      const storeView = document.getElementById('storefront-view');
+      const brandView = document.getElementById('brand-view');
+      const btnStore = document.getElementById('btn-view-store');
+      const btnBrand = document.getElementById('btn-view-brand');
+
+      if (viewName === 'brand') {
+        storeView.classList.add('hidden');
+        brandView.classList.remove('hidden');
+        btnBrand.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-terracotta text-white transition';
+        btnStore.className = 'px-3 py-1 rounded-md text-xs font-semibold text-white/80 hover:text-white transition';
+      } else {
+        brandView.classList.add('hidden');
+        storeView.classList.remove('hidden');
+        btnStore.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-terracotta text-white transition';
+        btnBrand.className = 'px-3 py-1 rounded-md text-xs font-semibold text-white/80 hover:text-white transition';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToSection(sectionId) {
+      switchMainView('store');
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function updateDeliveryLocation(loc) {
+      const heroLoc = document.getElementById('hero-location-label');
+      const cartLoc = document.getElementById('cart-location-text');
+      if (heroLoc) heroLoc.textContent = loc;
+      if (cartLoc) cartLoc.textContent = loc;
+      showToast(`Delivery destination updated to ${loc}`, 'teal');
+    }
+
+    // Render 6 Catalog Category Visual Cards
+    function renderMegaCategories() {
+      const container = document.getElementById('mega-category-cards');
+      if (!container) return;
+
+      container.innerHTML = megaCategories
+        .map(
+          (cat) => `
+          <button
+            onclick="selectCategoryFromCard('${cat.id}')"
+            class="group relative h-52 rounded-2xl overflow-hidden text-left border border-obsidian/10 shadow-sm hover:shadow-xl transition bg-obsidian"
+          >
+            <img
+              src="${cat.image}"
+              onerror="this.style.display='none'"
+              alt="${cat.title}"
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-75 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
+            <div class="relative z-10 h-full p-5 flex flex-col justify-between">
+              <span class="self-start px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-xs text-[10px] font-bold uppercase tracking-wider text-goldbrand border border-white/15">
+                ${cat.count}
+              </span>
+              <div>
+                <h3 class="font-display font-extrabold text-lg text-white group-hover:text-goldbrand transition">${cat.title}</h3>
+                <p class="text-xs text-white/80 mt-0.5">${cat.subtitle}</p>
+              </div>
+            </div>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function selectCategoryFromCard(catId) {
+      filterCategory(catId);
+      const catalogEl = document.getElementById('catalog-section');
+      if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterCategory(category) {
+      selectedCategory = category;
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        if (btn.dataset.cat === category) {
+          btn.className = 'cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-obsidian text-white transition';
+        } else {
+          btn.className = 'cat-pill px-4 py-2 rounded-xl text-xs font-bold bg-white text-obsidian/80 border border-obsidian/10 hover:border-terracotta transition';
+        }
+      });
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderProducts();
+    }
+
+    // Render Filtered Product Cards
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      if (!grid) return;
+
+      const filtered = catalogProducts.filter((item) => {
+        const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+        const matchesSearch =
+          !searchQuery ||
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery) ||
+          item.supplier.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl p-10 text-center border border-obsidian/10">
+            <p class="font-display font-bold text-base text-obsidian">No catalog items matched "${searchQuery}".</p>
+            <p class="text-xs text-obsidian/65 mt-1">Need a custom item from China? Chat with our sourcing desk on WhatsApp.</p>
+            <button onclick="openWhatsAppModal()" class="mt-4 px-5 py-2.5 rounded-xl bg-terracotta text-white text-xs font-bold">
+              Request via WhatsApp
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="bg-white rounded-2xl border border-obsidian/10 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col justify-between group">
+            <div>
+              <div class="relative h-48 bg-alabaster overflow-hidden">
+                <img
+                  src="${item.image}"
+                  onerror="this.src='https://placehold.co/600x400/1E242B/F4F1EA?text=Pata+Digital+Mall'"
+                  alt="${item.name}"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider ${
+                  item.freight === 'Air Express' ? 'bg-terracotta text-white' : 'bg-tealbrand text-white'
+                }">
+                  ${item.freight} &bull; ${item.eta}
+                </span>
+                <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-obsidian/85 text-goldbrand text-[10px] font-bold">
+                  100% Verified
+                </span>
+              </div>
+
+              <div class="p-4">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-tealbrand">${item.category}</span>
+                <h3 class="font-display font-bold text-sm text-obsidian mt-1 line-clamp-2 leading-snug">${item.name}</h3>
+                <p class="text-[11px] text-obsidian/55 mt-1.5">Factory: ${item.supplier}</p>
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-2 border-t border-obsidian/5 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-obsidian/45 block">Landed KES</span>
+                <span class="font-display font-extrabold text-base text-obsidian">KES ${item.priceKes.toLocaleString()}</span>
+              </div>
+              <button
+                onclick="addToCart('${item.id}')"
+                class="px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracotta-dark text-white font-display font-bold text-xs transition"
+              >
+                + Add
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // Shopping Cart Management
+    function addToCart(productId) {
+      const product = catalogProducts.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((c) => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Added "${product.name}" to your sourcing cart`, 'terracotta');
+    }
+
+    function changeCartQty(productId, delta) {
+      const idx = cart.findIndex((c) => c.id === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const totalEl = document.getElementById('cart-total-kes');
+
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalKes = cart.reduce((sum, item) => sum + item.priceKes * item.qty, 0);
+
+      if (badge) badge.textContent = totalCount;
+      if (totalEl) totalEl.textContent = `KES ${totalKes.toLocaleString()}`;
+
+      if (!container) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl bg-alabaster text-center border border-obsidian/10">
+            <p class="text-xs font-bold text-obsidian">Your sourcing cart is currently empty.</p>
+            <p class="text-[11px] text-obsidian/60 mt-1">Add items from the catalog to pay via M-Pesa or Kenyan Bank Transfer.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="p-3 rounded-2xl bg-alabaster border border-obsidian/10 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold text-obsidian truncate">${item.name}</div>
+              <div class="text-[11px] font-semibold text-terracotta mt-0.5">KES ${(item.priceKes * item.qty).toLocaleString()}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="changeCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-obsidian/15 font-bold text-xs">-</button>
+              <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+              <button onclick="changeCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-obsidian/15 font-bold text-xs">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden', !open);
+    }
+
+    function checkoutCart() {
+      if (cart.length === 0) {
+        showToast('Please add at least one item to your cart before paying.', 'terracotta');
+        return;
+      }
+
+      let paymentLabel = 'M-Pesa Express';
+      if (selectedPaymentMethod === 'bank') {
+        const bankSelect = document.getElementById('bank-select');
+        paymentLabel = bankSelect ? bankSelect.value : 'Kenyan Bank Transfer';
+      } else if (selectedPaymentMethod === 'card') {
+        paymentLabel = 'Visa / Mastercard';
+      }
+
+      const newOrderId = `PDM-${Math.floor(8850 + Math.random() * 1100)}`;
+      const firstTitle = cart[0].name + (cart.length > 1 ? ` + ${cart.length - 1} more` : '');
+      const deliveryCity = document.getElementById('delivery-location')?.value || 'Nairobi Metro';
+
+      activeOrders.unshift({
+        id: newOrderId,
+        title: firstTitle,
+        status: 'Payment Confirmed',
+        badgeClass: 'bg-terracotta text-white',
+        borderClass: 'border-terracotta/35',
+        details: `Paid via ${paymentLabel}. Guangzhou sourcing team assigned for factory dispatch to ${deliveryCity}.`,
+        eta: '5–7 Days (Air Express)',
+      });
+
+      cart = [];
+      updateCartUI();
+      toggleCartDrawer(false);
+      renderOrdersList();
+      showToast(`Payment confirmed via ${paymentLabel}! Order #${newOrderId} created.`, 'gold');
+    }
+
+    // Payment Method Switcher inside Cart Drawer
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      const methods = ['mpesa', 'bank', 'card'];
+      methods.forEach((m) => {
+        const tab = document.getElementById(`pay-tab-${m}`);
+        const panel = document.getElementById(`pay-panel-${m}`);
+        if (m === method) {
+          panel.classList.remove('hidden');
+          tab.className = 'py-2.5 px-2 rounded-xl border-2 border-terracotta bg-terracotta-light text-terracotta font-display font-extrabold text-xs transition';
+        } else {
+          panel.classList.add('hidden');
+          tab.className = 'py-2.5 px-2 rounded-xl border border-obsidian/15 bg-alabaster text-obsidian font-display font-bold text-xs transition';
+        }
+      });
+    }
+
+    function updateBankDetails(bankName) {
+      const box = document.getElementById('bank-account-box');
+      const bankDirectory = {
+        'KCB Bank Kenya': {
+          acc: '1294857302 (KCB Biashara St)',
+          swift: 'KCBLKENX • Paybill 522522',
+        },
+        'Equity Bank Kenya': {
+          acc: '0180284910442 (Equity Supreme)',
+          swift: 'EQBLKENA • EazzyPay 247247',
+        },
+        'NCBA Bank Kenya': {
+          acc: '884201940012 (NCBA Westlands)',
+          swift: 'CBAFKENX • Pesalink Instant',
+        },
+        'Co-operative Bank': {
+          acc: '0114892014400 (Co-op Moi Ave)',
+          swift: 'KCOOKENA • MCo-opCash 400200',
+        },
+      };
+      const info = bankDirectory[bankName] || bankDirectory['KCB Bank Kenya'];
+      box.innerHTML = `
+        <div><strong>Account Name:</strong> Pata Digital Mall Ltd</div>
+        <div><strong>Account No:</strong> ${info.acc}</div>
+        <div><strong>Channel:</strong> ${info.swift}</div>
+      `;
+    }
+
+    // Direct WhatsApp Sourcing Modal & Live Link Launcher
+    function openWhatsAppModal(openEditor = false) {
+      document.getElementById('whatsapp-modal').classList.remove('hidden');
+      if (openEditor) {
+        document.getElementById('wa-number-editor').classList.remove('hidden');
+      }
+    }
+
+    function closeWhatsAppModal() {
+      document.getElementById('whatsapp-modal').classList.add('hidden');
+    }
+
+    function toggleWaEditor() {
+      document.getElementById('wa-number-editor').classList.toggle('hidden');
+    }
+
+    function saveWhatsAppNumber() {
+      const inputVal = document.getElementById('wa-number-input').value.trim();
+      if (!inputVal) return;
+      whatsappBusinessNumber = inputVal;
+      document.getElementById('modal-wa-current').textContent = whatsappBusinessNumber;
+      document.getElementById('banner-wa-display').textContent = whatsappBusinessNumber;
+      document.getElementById('footer-wa-display').textContent = whatsappBusinessNumber;
+      document.getElementById('wa-number-editor').classList.add('hidden');
+      showToast(`WhatsApp sourcing line updated to ${whatsappBusinessNumber}`, 'teal');
+    }
+
+    function launchWhatsAppSourcing(e) {
+      e.preventDefault();
+      const desc = document.getElementById('wa-item-desc').value.trim();
+      const qty = document.getElementById('wa-qty').value.trim();
+      const shipping = document.getElementById('wa-shipping').value;
+      const city = document.getElementById('wa-city').value.trim();
+
+      const cleanDigits = whatsappBusinessNumber.replace(/[^0-9]/g, '') || '254700000000';
+      const message = `Hello Pata Digital Mall! I want to source from China:\n• Item: ${desc}\n• Quantity: ${qty}\n• Freight: ${shipping}\n• Delivery Town: ${city}`;
+      const waUrl = `https://wa.me/${cleanDigits}?text=${encodeURIComponent(message)}`;
+
+      closeWhatsAppModal();
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast(`Opening WhatsApp chat with ${whatsappBusinessNumber}...`, 'teal');
+    }
+
+    // Render Orders List inside My Orders Modal
+    function renderOrdersList() {
+      const container = document.getElementById('orders-list-container');
+      if (!container) return;
+      container.innerHTML = activeOrders
+        .map(
+          (ord) => `
+          <div class="p-4 rounded-2xl bg-alabaster border ${ord.borderClass}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-obsidian">#${ord.id} &bull; ${ord.title}</span>
+              <span class="px-2.5 py-0.5 rounded-full ${ord.badgeClass} text-[10px] font-bold shrink-0">${ord.status}</span>
+            </div>
+            <p class="text-xs text-obsidian/75 mt-1.5 leading-relaxed">${ord.details}</p>
+            <div class="text-[11px] font-bold text-tealbrand mt-1">Estimated Doorstep Arrival: ${ord.eta}</div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // "Pata" Chatbot Assistant Logic
+    function togglePataChat(forceState) {
+      const win = document.getElementById('pata-chat-window');
+      if (typeof forceState === 'boolean') {
+        win.classList.toggle('hidden', !forceState);
+      } else {
+        win.classList.toggle('hidden');
+      }
+    }
+
+    function openPataChat(initialQuery) {
+      togglePataChat(true);
+      if (initialQuery) {
+        sendPataPrompt(initialQuery);
+      }
+    }
+
+    function handlePataSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('pata-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      sendPataPrompt(text);
+    }
+
+    function sendPataPrompt(userText) {
+      const stream = document.getElementById('pata-chat-messages');
+      const userBubble = document.createElement('div');
+      userBubble.className = 'ml-auto max-w-[82%] bg-tealbrand text-white p-3 rounded-2xl rounded-tr-xs font-medium shadow-2xs';
+      userBubble.textContent = userText;
+      stream.appendChild(userBubble);
+
+      const replyHtml = generatePataReply(userText);
+      const botBubble = document.createElement('div');
+      botBubble.className = 'mr-auto max-w-[88%] bg-white text-obsidian p-3 rounded-2xl rounded-tl-xs border border-obsidian/10 shadow-2xs leading-relaxed';
+      botBubble.innerHTML = replyHtml;
+      stream.appendChild(botBubble);
+      stream.scrollTop = stream.scrollHeight;
+    }
+
+    function generatePataReply(query) {
+      const q = query.toUpperCase();
+
+      const matchedOrder = activeOrders.find((o) => q.includes(o.id.toUpperCase()));
+      if (matchedOrder) {
+        return `<strong>Order #${matchedOrder.id} (${matchedOrder.title})</strong><br/>
+          Status: <span class="text-tealbrand font-bold">${matchedOrder.status}</span><br/>
+          ${matchedOrder.details}<br/>
+          <strong>ETA:</strong> ${matchedOrder.eta}`;
+      }
+
+      if (q.includes('TRACK') || q.includes('ORDER') || q.includes('PDM')) {
+        const ids = activeOrders.map((o) => `<strong>${o.id}</strong>`).join(', ');
+        return `Please share your Order ID! Currently active on your account: ${ids}. Tap one of the quick buttons below or type your order number.`;
+      }
+
+      if (q.includes('AIR') || q.includes('SEA') || q.includes('SHIP')) {
+        return `<strong>Air Express:</strong> 5–7 working days from Guangzhou to your Kenyan doorstep (ideal for electronics, fashion & urgent stock).<br/>
+          <strong>Sea Cargo:</strong> 30–40 days consolidated container freight (best for furniture, heavy machines & bulk cartons).`;
+      }
+
+      if (q.includes('PAY') || q.includes('MPESA') || q.includes('M-PESA') || q.includes('BANK')) {
+        return `We accept <strong>M-Pesa Express &amp; Paybill (522522 • Account: PATADIGITAL)</strong>, <strong>KCB Bank</strong>, <strong>Equity Bank</strong>, <strong>NCBA</strong>, <strong>Co-operative Bank</strong>, and <strong>Visa/Mastercard</strong>.`;
+      }
+
+      if (q.includes('WHATSAPP') || q.includes('SOURCE') || q.includes('QUOTE')) {
+        return `You can explain what you want directly on WhatsApp (<strong>${whatsappBusinessNumber}</strong>) or click <strong>Direct WhatsApp Sourcing</strong> to send product specs to our China buyers.`;
+      }
+
+      return `I can help you track any <strong>PDM-XXXX</strong> order, compare <strong>Air vs Sea</strong> freight timelines, or connect you to our <strong>Direct WhatsApp Sourcing</strong> desk. What would you like to check?`;
+    }
+
+    // Modals
+    function openSourcingModal() {
+      document.getElementById('sourcing-modal').classList.remove('hidden');
+    }
+    function closeSourcingModal() {
+      document.getElementById('sourcing-modal').classList.add('hidden');
+    }
+    function submitSourcingRequest(e) {
+      e.preventDefault();
+      const name = document.getElementById('req-item-name').value;
+      closeSourcingModal();
+      e.target.reset();
+      showToast(`Sourcing quote requested for "${name}"`, 'teal');
+    }
+
+    function openOrdersModal() {
+      renderOrdersList();
+      document.getElementById('orders-modal').classList.remove('hidden');
+    }
+    function closeOrdersModal() {
+      document.getElementById('orders-modal').classList.add('hidden');
+    }
+
+    // Brand Identity & Merch Studio Interactions
+    function copyHex(text, label) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Copied ${label}: ${text}`, 'gold');
+    }
+
+    let currentMerchSide = 'front';
+    let currentMerchLabel = 'Obsidian Slate';
+
+    function setMerchSide(side) {
+      currentMerchSide = side;
+      const frontOverlay = document.getElementById('merch-front-overlay');
+      const backOverlay = document.getElementById('merch-back-overlay');
+      const frontBtn = document.getElementById('merch-front-btn');
+      const backBtn = document.getElementById('merch-back-btn');
+
+      if (side === 'front') {
+        frontOverlay.classList.remove('hidden');
+        backOverlay.classList.add('hidden');
+        frontBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian text-white transition';
+        backBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-obsidian/75 hover:text-obsidian transition';
+      } else {
+        frontOverlay.classList.add('hidden');
+        backOverlay.classList.remove('hidden');
+        backBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-obsidian text-white transition';
+        frontBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-obsidian/75 hover:text-obsidian transition';
+      }
+      updateMerchCaption();
+    }
+
+    function setMerchColor(hex, name) {
+      currentMerchLabel = name;
+      document.getElementById('garment-body').setAttribute('fill', hex);
+      updateMerchCaption();
+    }
+
+    function updateMerchCaption() {
+      const sideLabel = currentMerchSide === 'front' ? 'Front View' : 'Back QR View';
+      document.getElementById('merch-caption').textContent = `${sideLabel} • ${currentMerchLabel} Polo`;
+    }
+
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMegaCategories();
+      renderProducts();
+      updateCartUI();
+      renderOrdersList();
+    });
+  </script>
+</body>
+</html>
